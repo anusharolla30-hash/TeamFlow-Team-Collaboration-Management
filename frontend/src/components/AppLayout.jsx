@@ -1,3 +1,4 @@
+
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -6,7 +7,8 @@ import {
   FolderKanban,
   ClipboardList,
   LogOut,
-  Users
+  Users,
+  ShieldCheck
 } from "lucide-react";
 
 const AppLayout = () => {
@@ -48,6 +50,13 @@ const AppLayout = () => {
             <ClipboardList size={19} />
             Tasks
           </NavLink>
+
+          {user?.role === "Admin" && (
+            <NavLink to="/admin">
+              <ShieldCheck size={19} />
+              Admin Panel
+            </NavLink>
+          )}
         </nav>
 
         <div className="sidebar-bottom">
